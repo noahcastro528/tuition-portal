@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Tuition Portal</title>
+  <meta name="description" content="Secure student tuition payment portal" />
+
+  <style>
+    :root{
+      --red:#b11226;
+      --black:#0b0b0b;
+      --white:#ffffff;
+      --gray:#cfcfcf;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    body{
+      margin:0;
+      background:var(--black);
+      color:var(--white);
+      line-height:1.5;
+    }
+
+    header{
+      background:linear-gradient(90deg, var(--red), #7a0c19);
+      padding:1.25rem 2rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    header h1{
+      margin:0;
+      font-size:1.5rem;
+      letter-spacing:.5px;
+    }
+
+    nav a{
+      color:var(--white);
+      margin-left:1.25rem;
+      text-decoration:none;
+      font-weight:500;
+    }
+
+    main{
+      max-width:1000px;
+      margin:0 auto;
+      padding:2rem;
+    }
+
+    .card{
+      background:#111;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:10px;
+      padding:1.5rem;
+      margin-bottom:1.5rem;
+    }
+
+    h2{
+      margin-top:0;
+      color:var(--red);
+    }
+
+    label{
+      display:block;
+      margin:.75rem 0 .25rem;
+      font-size:.9rem;
+      color:var(--gray);
+    }
+
+    input, select{
+      width:100%;
+      padding:.6rem .75rem;
+      border-radius:6px;
+      border:1px solid rgba(255,255,255,.15);
+      background:#000;
+      color:var(--white);
+      font-size:1rem;
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:1rem;
+    }
+
+    button{
+      margin-top:1.25rem;
+      background:var(--red);
+      border:none;
+      color:var(--white);
+      padding:.75rem 1.25rem;
+      font-size:1rem;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    button:hover{ opacity:.9 }
+
+    footer{
+      text-align:center;
+      padding:1.25rem;
+      font-size:.85rem;
+      color:var(--gray);
+      border-top:1px solid rgba(255,255,255,.1);
+    }
+
+    @media (max-width:700px){
+      .row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>University Tuition Portal</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#pay">Pay Tuition</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>Student Information</h2>
+    <div class="row">
+      <div>
+        <label for="studentId">Student ID</label>
+        <input id="studentId" placeholder="123456" required />
+      </div>
+      <div>
+        <label for="term">Academic Term</label>
+        <select id="term">
+          <option>Fall 2025</option>
+          <option>Spring 2026</option>
+          <option>Summer 2026</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="amount">Tuition Amount ($)</label>
+    <input id="amount" type="number" placeholder="2500" />
+  </section>
+
+  <section class="card" id="pay">
+    <h2>Payment</h2>
+    <p style="color:var(--gray)">Secure payments powered by Stripe (integration required before launch).</p>
+
+    <!-- Stripe Checkout placeholder -->
+    <button onclick="startPayment()">Pay Tuition</button>
+
+    <div id="status" style="margin-top:1rem;color:var(--gray)"></div>
+  </section>
+
+  <section class="card" id="help">
+    <h2>Need Help?</h2>
+    <p style="color:var(--gray)">For billing questions, contact the Bursar's Office at <strong>bursar@university.edu</strong> or call <strong>(555) 123‑4567</strong>.</p>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> University Name · All payments are encrypted
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function startPayment(){
+    const status = document.getElementById('status');
+    status.textContent = 'Payment system not yet connected. Integrate Stripe or another payment processor on the backend.';
+
+    /*
+      REAL IMPLEMENTATION FLOW:
+      1. Send student + amount to backend (Node, Python, etc.)
+      2. Backend creates Stripe Checkout Session
+      3. Redirect user to Stripe-hosted payment page
+      4. Stripe webhook confirms payment
+      5. Update student account
+    */
+  }
+</script>
+
+</body>
+</html>
